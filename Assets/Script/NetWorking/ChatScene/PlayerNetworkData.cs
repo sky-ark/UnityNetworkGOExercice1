@@ -2,7 +2,7 @@
 
 namespace Script.NetWorking.ChatScene
 {
-    public class PlayerNetworkData : INetworkSerializable
+    public struct PlayerNetworkData : INetworkSerializable
     {
         public ulong PlayerID;
         public string PlayerName;

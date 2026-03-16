@@ -562,7 +562,7 @@ MonoBehaviour:
   m_DisconnectTimeoutMS: 30000
   ConnectionData:
     Address: 127.0.0.1
-    Port: 8005
+    Port: 8007
     ServerListenAddress: 127.0.0.1
   DebugSimulator:
     PacketDelayMS: 0

@@ -38,6 +38,12 @@ namespace Script.NetWorking.ChatScene
 
         private void ChatBoxManagerOnOnMessageSend(object sender, ChatBoxMessage e)
         {
+            RequestSendMessageServerRpc(e);
+        }
+
+        [Rpc(SendTo.Server)]
+        public void RequestSendMessageServerRpc(ChatBoxMessage e)
+        {
             NetworkChatManager.Instance.SendMessage(e);
         }
 

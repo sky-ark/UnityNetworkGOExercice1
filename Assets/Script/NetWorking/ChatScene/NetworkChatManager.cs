@@ -73,8 +73,10 @@ namespace Script.NetWorking.ChatScene
         public void SubmitPlayerName(ulong id, string playerName)
         {
             if (!ClientsID.Contains(id)) ClientsID.Add(id);
-            if(!PlayerNames.ContainsKey(id)) PlayerNames.Add(id, playerName);
+            if (!PlayerNames.ContainsKey(id)) PlayerNames.Add(id, playerName);
+            
             else PlayerNames[id] = playerName;
+            
             ChatBoxMessage clientConnectMsg = new ChatBoxMessage()
             {
                 PlayerTarget = "All",
@@ -88,16 +90,6 @@ namespace Script.NetWorking.ChatScene
 
         private void SendPlayerListUpdated()
         {
-            // List<stringContainer> nameContainers = new List<stringContainer>();
-            // foreach (ulong id in ClientsID)
-            // {
-            //     string playerName = PlayerNames.ContainsKey(id) ? PlayerNames[id] : $"Player_{id}";
-            //     nameContainers.Add(new stringContainer(playerName));
-            // }
-            // foreach (var player in NetworkObjects)
-            // {
-            //     player.UpdatePlayerNamesRpc(nameContainers.ToArray());
-            // }
             List<PlayerNetworkData> playerList = new List<PlayerNetworkData>();
             foreach (ulong id in ClientsID)
             {
@@ -120,7 +112,8 @@ namespace Script.NetWorking.ChatScene
                 foreach (var player in NetworkObjects)
                 {
                     string playerIDStr = player.OwnerClientId.ToString();
-                    if (playerIDStr == e.PlayerTarget || player.PlayerName == e.PlayerFrom)
+                    PlayerNames.TryGetValue(player.OwnerClientId, out string senderName);
+                    if (playerIDStr == e.PlayerTarget || senderName == e.PlayerFrom)
                     {
                         player.DisplayMessageRpc(e);
                     }

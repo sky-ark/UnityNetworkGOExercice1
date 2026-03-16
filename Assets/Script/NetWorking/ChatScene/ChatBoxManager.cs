@@ -52,7 +52,7 @@ public class ChatBoxManager : MonoBehaviour
         if (message.PlayerTarget != "All")
         {
             messageText = "[privé]";
-            if (_currentPlayerName != message.PlayerTarget) return;
+            //if (_currentPlayerName != message.PlayerTarget) return;
         }
 
         TMP_Text text = Instantiate(_prfText, _textHolder);
@@ -141,7 +141,9 @@ public class ChatBoxManager : MonoBehaviour
     private void UISendMessage()
     {
         if (String.IsNullOrEmpty(_inputField.text)) return;
-        string target = (_currentTargetID == 0) ? "All" : _currentTargetID.ToString();
+        // string target = (_currentTargetID == 0) ? "All" : _currentTargetID.ToString();
+        // changed target to dropdown value to avoid sending as "All" when sending to host 
+        string target = (_dropdownTarget.value == 0) ? "All" : _currentTargetID.ToString();
         ChatBoxMessage message =
             new ChatBoxMessage(target, _currentSelectionColor, _inputField.text, _currentPlayerName);
         _inputField.text = "";
