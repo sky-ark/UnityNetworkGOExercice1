@@ -29,6 +29,10 @@ public class ChatBoxManager : MonoBehaviour
         Color.black, Color.red, Color.blue, Color.green
     };
 
+    [SerializeField] private Button _kickButton;
+    
+    public Button KickButton => _kickButton;
+    
     private string _currentPlayerName;
     private int _currentSelectionColor = 0;
     private string _currentTarget = "All";
@@ -103,6 +107,17 @@ public class ChatBoxManager : MonoBehaviour
     {
         _txtLabel.text = "User : " + userName;
         _currentPlayerName = userName;
+    }
+
+    public void OnKickButtonClick()
+    {
+        if (_currentTargetID != 0)
+        {
+            if (Player.LocalPlayerInstance != null)
+            {
+                Player.LocalPlayerInstance.RequestKickServerRpc(_currentTargetID);
+            }
+        }
     }
 
     [ContextMenu("Test Message Display")]

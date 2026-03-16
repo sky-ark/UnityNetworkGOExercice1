@@ -127,5 +127,20 @@ namespace Script.NetWorking.ChatScene
                 }
             }
         }
+
+        public void KickPlayer(ulong clientID)
+        {
+            if (!IsServer) return;
+            if (clientID == NetworkManager.ServerClientId) return;
+            NetworkManager.DisconnectClient(clientID);
+            ChatBoxMessage clientKickedMsg = new ChatBoxMessage()
+            {
+                PlayerTarget = "All",
+                PlayerFrom = "System",
+                TextColor = 1,
+                Text = $"Player {PlayerNames[clientID]} has been kicked from the chat.",
+            };
+            SendMessage(clientKickedMsg);
+        }
     }
 }

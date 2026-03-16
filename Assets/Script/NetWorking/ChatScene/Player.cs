@@ -5,6 +5,7 @@ namespace Script.NetWorking.ChatScene
 {
     public class Player : NetworkBehaviour
     {
+        public static Player LocalPlayerInstance;
         private ChatBoxManager _chatBoxManager;
 
         public override void OnNetworkSpawn()
@@ -15,11 +16,16 @@ namespace Script.NetWorking.ChatScene
             NetworkChatManager.Instance?.NetworkObjects.Add(this);
             if (IsOwner && _chatBoxManager != null)
             {
+                LocalPlayerInstance = this;
                 _chatBoxManager.gameObject.SetActive(true);
                 _chatBoxManager.OnMessageSend += ChatBoxManagerOnOnMessageSend;
                 string myName = NetworkPanelHandler.PlayerName;
                 UpdateOwnName(myName);
                 SubmitNameRpc(myName);
+                if (ChatBoxManager.Instance.KickButton != null)
+                {
+                    ChatBoxManager.Instance.KickButton.gameObject.SetActive(IsServer);
+                }
             }
 
         }
@@ -68,6 +74,12 @@ namespace Script.NetWorking.ChatScene
         private void UpdateOwnName(string name)
         {
             ChatBoxManager.Instance.SetCurrentUser(name);
+        }
+
+        [Rpc(SendTo.Server)]
+        public void RequestKickServerRpc(ulong idToKick)
+        {
+            NetworkChatManager.Instance.KickPlayer(idToKick);
         }
     }
 }
