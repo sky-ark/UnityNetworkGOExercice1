@@ -4,6 +4,7 @@ using System.Linq;
 using Script.NetWorking.ChatScene;
 using TMPro;
 using Unity.Android.Gradle.Manifest;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -72,11 +73,16 @@ public class ChatBoxManager : MonoBehaviour
 
         options.Add(new TMP_Dropdown.OptionData("All"));
         _playerIDs.Add(0);
+        
+        ulong myLocalID = NetworkManager.Singleton.LocalClientId;
 
         foreach (var data in targets)
         {
-            options.Add(new TMP_Dropdown.OptionData(data.PlayerName));
-            _playerIDs.Add(data.PlayerID);
+            if (data.PlayerID != myLocalID)
+            {
+                options.Add(new TMP_Dropdown.OptionData(data.PlayerName));
+                _playerIDs.Add(data.PlayerID);
+            }
         }
 
         _dropdownTarget.AddOptions(options);
