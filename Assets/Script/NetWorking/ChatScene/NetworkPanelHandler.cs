@@ -117,7 +117,7 @@ public class NetworkPanelHandler : MonoBehaviour
     public async void JoinWithRelay()
     {
         string inputName = _nameInputField.text;
-        if (string.IsNullOrEmpty(inputName)) inputName = "Host_Player";
+        if (string.IsNullOrEmpty(inputName)) inputName = "Client_Player";
         PlayerName = inputName;
         string joinCode = _joinCodeInputField.text;
         if (!string.IsNullOrEmpty(joinCode))
